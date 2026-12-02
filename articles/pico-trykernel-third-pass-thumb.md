@@ -203,7 +203,7 @@ Cortex-M0+における各レジスタの役割と、xPSR上のビットの対応
 | EPSR | 24 | T | Thumb状態 |
 | IPSR | 5〜0 | 例外番号 | 0の場合はThreadモード |
 
-<img src="/images/pico-trykernel-third-pass-thumb/xpsr-bit-layout.png" alt="Cortex-M0+のxPSRのビット構成" width="700">
+![Cortex-M0+のxPSRのビット構成](/images/pico-trykernel-third-pass-thumb/xpsr-bit-layout.png =700x)
 
 APSR（Application Program Status Register）は演算結果の状態、EPSR（Execution Program Status Register）は命令実行状態、IPSR（Interrupt Program Status Register）は実行中の例外番号を保持します。
 
