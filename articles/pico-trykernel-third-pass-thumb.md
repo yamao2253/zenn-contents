@@ -173,7 +173,7 @@ CPUの状態を保持するxPSRには、Thumb状態を示すTビット（bit 24�
 
 RP2040に搭載されているCortex-M0+はThumb命令にしか対応していないため、正常な命令実行時は常にThumb状態にあり、Tビットは1となります。
 
-ただし、Tビットは1に固定されているわけではなく、不正な分岐先の指定などによってTビットが0になることもあります。その状態で命令を実行しようとするとHardFaultなどが発生します。
+ただし、Tビットは1に固定されているわけではありません。例えば、`bx` 命令でbit 0が0のアドレスを分岐先として指定すると、Tビットは0になります。その状態で命令を実行しようとするとHardFaultなどが発生します。
 
 リセット時には、リセットベクタのbit 0がxPSRのTビットに反映され、bit 0を0としたアドレスがPCに設定されます。
 
@@ -258,7 +258,9 @@ EPSRのTビットが1であることから、CPUはThumb状態にあります。
 
 また、IPSRの例外番号が0であることから、CPUはThreadモードにあります。これは、OpenOCDの停止メッセージがThreadモードを示していたこととも一致します。
 
-APSRの演算フラグN、Z、C、Vは、今回のリセット直後の実測値ではすべて1となっています。ただし、リセット直後にこれらのフラグがすべて1となる理由については、今回調査していません。
+APSRの演算フラグN、Z、C、Vは、今回のリセット直後の実測値ではすべて1となっています。
+
+ただし、Cortex-M0+の仕様では、APSRのリセット値は不定（Unknown）とされています。そのため、リセット直後にこれらのフラグが常に1になるとは限りません。
 
 次の章では、実際に命令を実行し、PCやxPSRの演算フラグがどのように変化するのかを確認します。
 
@@ -503,3 +505,4 @@ xpsr           0x61000000          1627389952
 - CQ出版社『Interface』2023年7月号 特集「ラズパイPicoで1500行 ゼロから作るOS」P.47〜50
 - [Arm Cortex-M0+ Devices Generic User Guide（ARM DUI 0662A）](https://www.keil.com/dd/docs/datashts/arm/cortex_m0p/r0p0/dui0662a_cortex_m0p_r0p0_dgug.pdf) — 2.1.3 Core registers、2.3.4 Vector table
 - [Raspberry Pi公式 RP2040 Boot ROMソース](https://github.com/raspberrypi/pico-bootrom-rp2040)
+- [ARMv6-M Architecture Reference Manual（ARM DDI 0419E）](https://documentation-service.arm.com/static/5f8ff05ef86e16515cdbf826) — A2.3.1 PC and branching、B1.4.2 The special-purpose Program Status Registers, xPSR、B1.5.5 Reset behavior
