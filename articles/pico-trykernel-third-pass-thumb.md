@@ -3,7 +3,7 @@ title: "Cortex-M0+のThumb命令とxPSRをGDBで理解する"
 emoji: "🔍"
 type: "tech"
 topics: ["raspberrypi", "pico", "arm", "gdb", "embedded"]
-published: false
+published: true
 ---
 
 # はじめに
