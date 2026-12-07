@@ -481,13 +481,9 @@ FIFOからは、XYZ各軸のデータが16ビット単位で読み出されて�
 
 少なくとも、この測定では、最初のCSVから推測した約393.86 Hzとは異なる結果になりました。
 
-<img src="/images/pico2-zephyr-adxl367-async-rtio/int1-period.webp"
-     alt="ADXL367のINT1割込み周期（323.094 ms）"
-     width="900">
+![ADXL367のINT1割込み周期（323.094 ms）](/images/pico2-zephyr-adxl367-async-rtio/int1-period.webp =700x)
 
-<img src="/images/pico2-zephyr-adxl367-async-rtio/fifo-spi-read.webp"
-     alt="ADXL367のFIFO読出し時間（7.369 ms）"
-     width="900">
+![ADXL367のFIFO読出し時間（7.369 ms）](/images/pico2-zephyr-adxl367-async-rtio/fifo-spi-read.webp =700x)
 
 ### ロジアナのデータとFWログを突き合わせる
 
