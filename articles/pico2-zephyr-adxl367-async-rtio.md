@@ -293,7 +293,7 @@ FIFOに蓄積された加速度データを、割込みをきっかけにドラ�
 
 いろいろ考えても、どこで動かなくなっているのか分からなければ始まりません。
 
-そこで、GDBを使って実際の処理を追いかけることにしました。
+そこで、Pico 2にデバッグプローブを接続し、OpenOCDとGDBを使って実際の処理を追いかけることにしました。
 
 ### GDBで処理を追いかける
 
@@ -481,7 +481,13 @@ FIFOからは、XYZ各軸のデータが16ビット単位で読み出されて�
 
 少なくとも、この測定では、最初のCSVから推測した約393.86 Hzとは異なる結果になりました。
 
-<!-- TODO: INT1とSPI通信のロジアナ波形を挿入する。 -->
+<img src="/images/pico2-zephyr-adxl367-async-rtio/int1-period.webp"
+     alt="ADXL367のINT1割込み周期（323.094 ms）"
+     width="900">
+
+<img src="/images/pico2-zephyr-adxl367-async-rtio/fifo-spi-read.webp"
+     alt="ADXL367のFIFO読出し時間（7.369 ms）"
+     width="900">
 
 ### ロジアナのデータとFWログを突き合わせる
 
