@@ -439,9 +439,7 @@ void task_led2(INT stacd, void *exinf)
 
 ## セマフォ待ちを含むタイムチャート
 
-<img src="/images/pico-trykernel-semaphore/pico-trykernel-semaphore-timeline.png"
-     alt="イベントフラグ待ち、セマフォ待ち、LED点滅の時間関係"
-     width="700">
+![イベントフラグ待ち、セマフォ待ち、LED点滅の時間関係](/images/pico-trykernel-semaphore/pico-trykernel-semaphore-timeline.png =700x)
 
 タイムチャートでは、イベントフラグ待ちとセマフォ待ちを区別して示しています。LED点滅中の `tk_dly_tsk()` による時間待ちは省略しています。
 

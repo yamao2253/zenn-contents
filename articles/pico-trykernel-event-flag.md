@@ -889,9 +889,7 @@ BTN1を100ms、BTN2を300msで押した場合の動作をタイムチャート�
 
 また、ボタン検出の遅延やタスクの実行時間は省略し、押下した時刻にイベントフラグがセットされるものとします。
 
-<img src="/images/pico-trykernel-event-flag/pico-trykernel-event-flag-timeline.png"
-     alt="イベントフラグと2つのLED制御タスク、GPIO出力の状態変化"
-     width="700">
+![イベントフラグと2つのLED制御タスク、GPIO出力の状態変化](/images/pico-trykernel-event-flag/pico-trykernel-event-flag-timeline.png =700x)
 
 タイムチャートでは、イベントフラグによる待ち（WE）と、`tk_dly_tsk()` による時間待ち（WT）を区別しています。
 
