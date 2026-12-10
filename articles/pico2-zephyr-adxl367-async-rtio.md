@@ -3,7 +3,7 @@ title: "物理デバイスを使うなら、キミにきめた！ Zephyr RTOSを
 emoji: "🎛️"
 type: "tech"
 topics: ["zephyr", "rtos", "raspberrypi", "devicedriver", "embedded"]
-published: false
+published: true
 ---
 
 ## はじめに
@@ -386,7 +386,7 @@ static void adxl367_fifo_read_cb(struct rtio *rtio_ctx,
 
 `rtio_sqe_prep_callback()`に渡す引数の順序を入れ替えるだけです。
 
-```diff c:adxl367_stream.c
+```c:adxl367_stream.c
 - rtio_sqe_prep_callback(complete_op, adxl367_fifo_read_cb, current_sqe, (void *)dev);
 + rtio_sqe_prep_callback(complete_op, adxl367_fifo_read_cb, (void *)dev, current_sqe);
 ```
