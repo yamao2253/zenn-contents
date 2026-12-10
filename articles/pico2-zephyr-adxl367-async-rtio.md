@@ -12,6 +12,8 @@ published: false
 
 今回、3Dプリンタの振動を測定する装置を作るにあたり、センサの制御を少しでも楽にできないかと考え、Zephyr RTOSを使ってみることにしました。
 
+ところが、まさかZephyr本家へのPull Requestや、ロジックアナライザを使った取得データの全数照合にまで発展するとは思っていませんでした。
+
 この記事では、加速度センサを使った振動計測装置の開発を通じて、なぜZephyrを選んだのか、実際に使ってみてどうだったのかを紹介します。
 
 ## 1. 何を作ろうとしたのか
@@ -299,9 +301,40 @@ FIFOに蓄積された加速度データを、割込みをきっかけにドラ�
 
 ### GDBで処理を追いかける
 
-アプリケーションから`sensor_stream()`を呼び出した後、どのような処理が行われ、どこで問題が発生しているのかを調べます。
+ドライバのソースコードを読みながら、処理の要所となる関数にハードウェアブレークポイントを設定し、GDBで処理を追いかけていきました。
 
-GDBで実際の処理を追いかけていくと、FIFOの読出し完了時に呼ばれるコールバックで、引数として受け取るポインタの対応がおかしいことが分かりました。
+| ブレークポイントを設定した関数 | 確認した処理 |
+| --- | --- |
+| `adxl367_stream_irq_handler()` | FIFO割込み処理 |
+| `adxl367_process_status_cb()` | STATUSレジスタの読出し完了処理 |
+| `adxl367_process_fifo_samples_cb()` | FIFOサンプル数の読出し完了処理 |
+| `adxl367_fifo_read_cb()` | FIFOデータの読出し完了処理 |
+
+FIFOの読出し完了時に呼ばれるコールバックまで処理を追いかけたところ、引数のポインタに気になる点がありました。
+
+以下は、そのときのGDBの操作ログの抜粋です。
+
+```text
+(gdb) hbreak adxl367_fifo_read_cb
+(gdb) continue
+Continuing.
+
+Thread 1 "rp2350.cm0" hit Breakpoint 8, adxl367_fifo_read_cb (rtio_ctx=0x20000854 <adxl367_rtio_ctx_00>,
+    sqe=0x20000f20 <_sqe_pool_adxl367_rtio_ctx_00_sqe_pool>, result=0, arg=0x200009c0 <_sqe_pool_stream_ctx_sqe_pool>)
+```
+
+それまでのコールバックでは、`arg`にはデバイスを指す `0x1000e538 <__device_dts_ord_80>` が渡されていました。しかし、ここではI/O要求を指す `0x200009c0 <_sqe_pool_stream_ctx_sqe_pool>` が渡されています。
+
+さらに、`step`コマンドで処理を進めてみました。
+
+```text
+(gdb) step
+adxl367_sqe_done (cfg=0x0, iodev_sqe=0x1000e538 <__device_dts_ord_80>, res=0)
+```
+
+今度は、本来I/O要求を指すはずの`iodev_sqe`がデバイスを指しており、`cfg`もNULLになっています。
+
+どうも、ポインタの対応がおかしいです。
 
 そこで、コールバックを登録している箇所と、実際に受け取る側のコードを確認してみました。
 
@@ -360,15 +393,22 @@ static void adxl367_fifo_read_cb(struct rtio *rtio_ctx,
 
 これにより、コールバックの`arg`には`dev`が、`sqe->userdata`には`current_sqe`が渡されるようになります。
 
-修正して動かしてみると、ADXL367からFIFOのデータを連続取得できるようになりました。
+修正後、再びGDBで`adxl367_sqe_done()`の引数を確認しました。
+
+```text
+(gdb) hbreak adxl367_sqe_done
+(gdb) continue
+Continuing.
+
+Thread 1 "rp2350.cm0" hit Breakpoint 1, adxl367_sqe_done (cfg=0x1000ee0c <adxl367_config_00>,
+    iodev_sqe=0x200009c0 <_sqe_pool_stream_ctx_sqe_pool>, res=0)
+```
+
+今度は、`cfg`と`iodev_sqe`の両方に期待どおりのポインタが渡されています。
+
+これで、ADXL367からFIFOのデータを連続取得できるようになりました。
 
 まず12.5 Hzで動作を確認し、その後400 Hzでも取得できることを確認しました。
-
-たった1行の修正ですが、そこにたどり着くには、アプリケーションからSensor API、ドライバ、RTIOのコールバックへと処理を追いかける必要がありました。
-
-センサ固有の処理をドライバに任せられるのは確かに便利です。しかし、問題が発生したときには、その中身を理解する必要もあるわけです。
-
-なお、今回の不具合は、調査対象としたZephyr v4.5.0で確認したものです。
 
 ### Zephyr本家にPull Requestを提出
 
@@ -670,11 +710,11 @@ FIFOから読み出したサンプル数が一致したところで、もう一�
 
 今回のFWログでは、次の結果が得られました。
 
-​```text
+```text
 ADXL367 ready
 CAPTURE_BEGIN,duration_ms=10000,odr_hz=400,max_samples=4400
 CAPTURE_END,samples=3992,batches=31,fifo_overrun=0,cqe_errors=0,shift=5,first_ns=137019887,last_ns=10134553207
-​```
+```
 
 今度は、10秒間で**3,992サンプル**を取得できています。
 
