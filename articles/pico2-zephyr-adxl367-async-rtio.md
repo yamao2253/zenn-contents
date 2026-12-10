@@ -792,9 +792,7 @@ DRDY周期の測定を10回行いました。各回の記録開始から0.5～4.
 | Run 09 | 2.527737 ms | 395.611 Hz |
 | Run 10 | 2.528536 ms | 395.486 Hz |
 
-<img src="/images/pico2-zephyr-adxl367-async-rtio/drdy-10runs-mean-periods.png"
-     alt="400 Hz設定時のDRDY周期を10回測定した結果"
-     width="700">
+![400 Hz設定時のDRDY周期を10回測定した結果](/images/pico2-zephyr-adxl367-async-rtio/drdy-10runs-mean-periods.png =700x)
 
 各測定におけるDRDY周期のばらつきは、3σで6～7 μs程度と小さく、最小値、最大値を見ても著しく外れた周期は観測されませんでした。一方、換算したODRはいずれも設定値の400 Hzを下回っています。
 
@@ -840,7 +838,7 @@ $$
 
 以下は、取得したXYZの3軸の加速度データから各軸の平均値を引き、振動成分を可視化したものです。
 
-<img src="/images/pico2-zephyr-adxl367-async-rtio/printer-vibration-run01.png" alt="3Dプリンタの印刷中の振動波形" width="700">
+![3Dプリンタの印刷中の振動波形](/images/pico2-zephyr-adxl367-async-rtio/printer-vibration-run01.png =700x)
 
 印刷中の振動の大きさが時間とともに変化している様子がよく分かります。ようやく、当初作りたかった振動計測システムができました。
 
