@@ -3,7 +3,7 @@ title: "GDBでRaspberry Pi Picoのブレークポイントにコマンドを登�
 emoji: "🎯"
 type: "tech"
 topics: ["gdb", "raspberrypi", "pico", "debug", "embedded"]
-published: false
+published: true
 ---
 
 # はじめに
