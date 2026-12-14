@@ -20,6 +20,18 @@ GDBでは、ブレークポイントに条件や通過回数を指定するこ�
 
 今回は、Try Kernelのタスク生成処理を題材に、条件式や通過回数を利用して、調べたい関数呼び出しで停止する方法を実機で確認します。
 
+---
+
+**GDB関連記事**
+
+- [変数のウォッチ](https://zenn.dev/helowota/articles/pico-gdb-variable-watch)：`print`、`display`、`watch`
+- [ブレークポイントとステップ実行](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-step)：`break`、`continue`、`step`、`next`、`finish`
+- [ブレークポイントの設定・管理](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-management)：`info breakpoints`、`clear`、`disable`、`enable`、`delete`、`tbreak`
+- **ブレークポイントの条件設定（本記事）**：`break ... if`、`condition`、`ignore`
+- [ブレークポイントへのコマンド登録](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-commands)：`commands`、`silent`、`printf`
+
+---
+
 # 使用環境
 
 | 項目 | 内容 |

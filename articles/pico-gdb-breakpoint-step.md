@@ -20,6 +20,18 @@ CQ出版社『Interface』2023年7月号の特集「ラズパイPicoで1500行 �
 
 単にコマンドの使い方を覚えるのではなく、**どこで止めたいのか、どこまで実行したいのか**を考えながら進めます。
 
+---
+
+**GDB関連記事**
+
+- [変数のウォッチ](https://zenn.dev/helowota/articles/pico-gdb-variable-watch)：`print`、`display`、`watch`
+- **ブレークポイントとステップ実行（本記事）**：`break`、`continue`、`step`、`next`、`finish`
+- [ブレークポイントの設定・管理](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-management)：`info breakpoints`、`clear`、`disable`、`enable`、`delete`、`tbreak`
+- [ブレークポイントの条件設定](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-condition)：`break ... if`、`condition`、`ignore`
+- [ブレークポイントへのコマンド登録](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-commands)：`commands`、`silent`、`printf`
+
+---
+
 # 使用環境
 
 | 項目 | 内容 |

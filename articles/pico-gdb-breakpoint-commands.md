@@ -16,6 +16,18 @@ CQ出版社『Interface』2023年7月号の特集「ラズパイPicoで1500行 �
 
 今回は、Try Kernelのタスク生成処理を題材に、ソースコードを変更することなく、関数が呼び出されるたびに必要な情報を取得し、自動的に実行を再開する方法を実機で確認します。
 
+---
+
+**GDB関連記事**
+
+- [変数のウォッチ](https://zenn.dev/helowota/articles/pico-gdb-variable-watch)：`print`、`display`、`watch`
+- [ブレークポイントとステップ実行](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-step)：`break`、`continue`、`step`、`next`、`finish`
+- [ブレークポイントの設定・管理](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-management)：`info breakpoints`、`clear`、`disable`、`enable`、`delete`、`tbreak`
+- [ブレークポイントの条件設定](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-condition)：`break ... if`、`condition`、`ignore`
+- **ブレークポイントへのコマンド登録（本記事）**：`commands`、`silent`、`printf`
+
+---
+
 # 使用環境
 
 | 項目 | 内容 |

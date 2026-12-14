@@ -20,6 +20,18 @@ CQ出版社『Interface』2023年7月号の特集「ラズパイPicoで1500行 �
 
 Try Kernelのタスク生成処理を題材に、ブレークポイントの設定方法と管理方法を実機で確認します。
 
+---
+
+**GDB関連記事**
+
+- [変数のウォッチ](https://zenn.dev/helowota/articles/pico-gdb-variable-watch)：`print`、`display`、`watch`
+- [ブレークポイントとステップ実行](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-step)：`break`、`continue`、`step`、`next`、`finish`
+- **ブレークポイントの設定・管理（本記事）**：`info breakpoints`、`clear`、`disable`、`enable`、`delete`、`tbreak`
+- [ブレークポイントの条件設定](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-condition)：`break ... if`、`condition`、`ignore`
+- [ブレークポイントへのコマンド登録](https://zenn.dev/helowota/articles/pico-gdb-breakpoint-commands)：`commands`、`silent`、`printf`
+
+---
+
 # 使用環境
 
 | 項目 | 内容 |
